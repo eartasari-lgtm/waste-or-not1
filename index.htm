@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Dual Sync Video Switch</title>
+<style>
+  body{
+    margin:0;background:#1c2727;height:100vh;color:#f1f4e7;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    font-family:Impact;
+  }
+  #wrap{ position:relative;width:90%;max-width:800px; aspect-ratio:16/9; }
+  video{
+    position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;border-radius:10px;
+    transition:opacity .4s;
+  }
+  #videoB{opacity:0;} /* ilk A görünecek */
+  #label{
+    position:absolute;top:20px;background:rgba(40, 36, 36, 0.6);
+    padding:10px 10px;border-radius:8px;font-size:18px;
+  }
+  #startBtn{padding:12px 24px;font-size:25px;margin-bottom:20px;border-radius:10px; cursor:pointer;color:darkred }
+ section {
+      background-color: #2b3e3e;
+      padding: 1px 60px ;
+      border: px solid #ccc;
+      margin: 30px;
+      border-radius: 20px;
+      text-align:center;
+    }
+    article {
+      background-color: #2b3e3e;
+      padding: 10px;
+      border: 5px solid #ccc;
+      margin: 20px;
+      border-radius: 15px;
+    }
+   h1{ 
+       margin-top:350px;
+   font-size:70px
+  }
+</style>
+</head>
+<body>
+<h1>SEÇİMİNİ YAP</h1>
+<button id="startBtn"> ▶</button>
+
+<div id="wrap">
+    <div id="label"> A Aktif</div>
+    <video id="videoA" src="video1.mp4" controls="controls"></video>
+    <video id="videoB" src="video2.mp4" controls="controls"></video>
+</div>
+
+<section>
+  <p style="font-family:arial;margin-top:30px">Klavyeni Kullan!</p>  
+    <article style="float:left;">
+<p style="font-size:30px">A' mı?</p>
+</article>
+    <article style="float:right;">
+<p style="font-size:30px">B' mi?</p>
+</article>
+</section>
+<footer style="font-family:arial;">
+    <p><small>Tüm Hakları Saklıdır © 2025</small></p>
+  </footer>
+<script>
+const A = document.getElementById("videoA");
+const B = document.getElementById("videoB");
+const label = document.getElementById("label");
+const startBtn = document.getElementById("startBtn");
+
+let running = false;
+
+
+startBtn.onclick = ()=>{
+    A.play(); B.play();
+    A.muted=false; B.muted=true; // sadece A sesi açık
+    running = true;
+    startBtn.style.display="none";
+}
+
+// Kamera geçiş fonksiyonu
+function switchCam(cam){
+    if(!running) return alert("Önce ▶ Başlat'a bas.");
+    
+    const t = A.currentTime; // ortak zaman
+    A.currentTime = t;
+    B.currentTime = t;
+
+    if(cam==="A"){
+        A.style.opacity=1; B.style.opacity=0;
+        A.muted=false; B.muted=true;
+        label.innerText="Kamera A Aktif";
+    }else{
+        A.style.opacity=0; B.style.opacity=1;
+        A.muted=true; B.muted=false;
+        label.innerText="Kamera B Aktif";
+    }
+}
+
+
+document.addEventListener("keydown",(e)=>{
+    if(e.key==="a") switchCam("A");
+    if(e.key==="b") switchCam("B");
+});
+</script>
+
+</body>
+</html>
